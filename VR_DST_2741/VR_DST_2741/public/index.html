@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Arbol practica3</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap">
+{
+"imports":{
+"three": "./js/three.module.js",
+"three/VRButton": "./js/VRButton.js"
+}
+}
+</script>
+<script type="module">
+//👉🏽 Mandar llamar a la librería
+import * as THREE from 'three';
+import { VRButton } from 'three/VRButton';
+
+import esf from "./assets/EsferaNavidena_dst_RV2.js";
+    import reg from "./assets/MunecoNieveNavidad_dst_RV2.js";
+    import navi from "./assets/RegaloNavidad_dst_RV2.js";
+    import pin from "./assets/PinguinoNavidad_dst_RV2.js";
+    import arc from "./assets/Arbolito_dst_RV2.js";
+    import fel from "./assets/ArbolitoNavi_dst_RV2.js";
+    import gift from "./assets/Regalo2_dst_RV2.js";
+    import san from "./assets/Santa_dst_RV2.js";
+    import casi from "./assets/Casa_dst_RV2.js";
+// import {OrbitControls} from 'three/OrbitControls';
+// console.log(OrbitControls);
+//👉🏽 Renderer - Realiza una conexión entre el código y el canvas
+var renderer = new THREE.WebGLRenderer({canvas:
+document.getElementById('myCanvas'),antialias: true});
+renderer.setPixelRatio(window.decivePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x85929E);
+renderer.xr.enabled =
+true;///////////////////////////////////////////////////////////// Añadir estas Dos lineas
+renderer.xr.setReferenceSpaceType( 'local'
+);/////////////////////////////////////////// Para habilitar el VR
+document.body.appendChild( renderer.domElement
+);///////////////////////////////////////// Añadir estas Dos lineas
+document.body.appendChild( VRButton.createButton( renderer )
+);/////////////////////////// PAra habilitar el boton en el navegador
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    //camera.position.set(0, 5, 10);
+camera.position.set(0, 20, 50);
+
+    // Añadiendo los OrbitControls
+    //var controls = new OrbitControls(camera, renderer.domElement);
+    //controls.enableDamping = true;
+    //controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE.GridHelper(50,50);
+    //scene.add(gridHelper);
+
+    var helper = new THREE.PolarGridHelper(10,16,10,64);
+    //scene.add(helper);
+
+    var axesHelper = new THREE.AxesHelper(500);
+    //scene.add(axesHelper);
+// Espacio para colocar los objetos
+///luz
+
+var light1 = new THREE.AmbientLight(0xFFFFFF,2);
+    light1.position.set(50,50,50);
+    scene.add(light1);
+
+var loader= new THREE.TextureLoader();
+var bgTexture=loader.load('./assets/nieve.jpg');
+scene.background=bgTexture;    
+
+/////piso
+var geometry2 = new THREE.BoxGeometry(200,0.5,200);
+var material2 = new THREE.MeshLambertMaterial({
+color:0xE1EAED, side:THREE.DoubleSide});
+var mesh2 = new THREE.Mesh(geometry2,material2);
+mesh2.receiveShadow = true;
+scene.add(mesh2)   
+mesh2.position.set(0,-2.5,0);
+ //////////escenario
+////arboles
+const arbol = arc(-90, -2.5, -90);
+scene.add(arbol);
+arbol.scale.set(2,2,2);
+arbol.rotation.set(0, 1.1, 0);
+
+const arbol1 = arc(-70, -2.5, -90);
+scene.add(arbol1);
+arbol1.scale.set(2,2,2);
+arbol1.rotation.set(0, 1.1, 0);
+
+const arbol2 = arc(-50, -2.5, -90);
+scene.add(arbol2);
+arbol2.scale.set(2,2,2);
+arbol2.rotation.set(0, 1.1, 0);
+
+const arbol3 = arc(-90, -2.5, -70);
+scene.add(arbol3);
+arbol3.scale.set(2,2,2);
+arbol3.rotation.set(0, 1.1, 0);
+
+const arbol4 = arc(-70, -2.5, -70);
+scene.add(arbol4);
+arbol4.scale.set(2,2,2);
+arbol4.rotation.set(0, 1.1, 0);
+
+const arbol5 = arc(-90, -2.5, -50);
+scene.add(arbol5);
+arbol5.scale.set(2,2,2);
+arbol5.rotation.set(0, 1.1, 0);
+///////arbol de navidad
+const al = fel(0, -2.5, 0);
+scene.add(al);
+al.scale.set(4,4,4);
+al.rotation.set(0, 1.1, 0);
+
+
+///////Regalos
+const regal = navi(10, -5.5, -10);
+scene.add(regal);
+regal.scale.set(1.5, 1.5, 1.5);
+regal.rotation.set(0, 1.1, 0);
+        
+const regal1 = navi(-10, -5.5, 10);
+scene.add(regal1);
+regal1.scale.set(1.5, 1.5, 1.5);
+regal1.rotation.set(0, 1.1, 0);
+////regalos2
+const rega = gift(10, -13, 10);
+scene.add(rega);
+rega.scale.set(3, 3, 3);
+rega.rotation.set(0, -1.1, 0);
+
+const rega1 = gift(-10, -6, -10);
+scene.add(rega1);
+rega1.scale.set(3, 1, 3);
+rega1.rotation.set(0, -1.1, 0);
+
+//muñeco nieve
+const mune = reg(-20, -4, -30);
+scene.add(mune);
+mune.scale.set(2,2,2);
+mune.rotation.set(0, 1, 0);
+
+const mune1 = reg(20, -4, 30);
+scene.add(mune1);
+mune1.scale.set(2,2,2);
+mune1.rotation.set(0,-1, 0);
+
+const mune2 = reg(-40, -4, 20);
+scene.add(mune2);
+mune2.scale.set(2,2,2);
+mune2.rotation.set(0,2, 0);
+
+//pinguinos
+const pingus = pin(-25, -4, -10);
+scene.add(pingus);
+pingus.scale.set(2,2,2);
+pingus.rotation.set(0, 1, 0);
+
+///Santa
+const cla = san(25, -4, -30);
+scene.add(cla);
+cla.scale.set(2,2,2);
+cla.rotation.set(0, 1, 0);
+//casa
+const home = casi(-70, -1, 50);
+scene.add(home);
+home.scale.set(14,14,14);
+home.rotation.set(0, 1.77, 0);
+//🎰🎰Rendering y animación
+    function render() {
+renderer.render(scene, camera);
+ requestAnimationFrame(render);}
+
+ renderer.setAnimationLoop( render );
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    //controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    
+   
+    
+</script>
+</body>
+</html>
